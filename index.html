@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Burkhard Heim XR Archive Gallery</title>
+  <title>Burkhard Heim XR Archive Expanded</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.5.4/dist/aframe-extras.min.js"></script>
   <script>
     AFRAME.registerComponent('billboard-y', {
       tick: function () {
@@ -62,7 +63,7 @@
       init: function () {
         const group = new THREE.Group();
         const geom = new THREE.SphereGeometry(0.03, 8, 8);
-        for (let i = 0; i < 1000; i++) {
+        for (let i = 0; i < 1200; i++) {
           const mat = new THREE.MeshBasicMaterial({
             color: new THREE.Color().setHSL(Math.random(), 0.7, 0.74)
           });
@@ -85,15 +86,15 @@
     html, body { margin:0; background:#02030a; }
     .note {
       position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
-      color: white; background: rgba(0,0,0,.55); padding: 10px 14px;
-      font: 14px/1.4 Arial, sans-serif; border-radius: 12px;
+      color: white; background: rgba(0,0,0,.58); padding: 10px 14px;
+      font: 14px/1.42 Arial, sans-serif; border-radius: 12px;
     }
   </style>
 </head>
 <body>
 <div class="note">
-  Enter VR for the full 360° experience. Click panels to enlarge them. /
-  Für das volle 360°-Erlebnis VR starten. Klicke auf die Tafeln, um sie zu vergrößern.
+  VR navigation enabled: use the headset gaze, laser pointers, and thumbsticks / gamepad to move around the archive. Click panels to enlarge them. /
+  VR-Navigation aktiviert: Nutze Blicksteuerung, Laserpointer und Thumbsticks / Gamepad, um dich durch das Archiv zu bewegen. Klicke auf die Tafeln, um sie zu vergrößern.
 </div>
 
 <a-scene renderer="colorManagement:true; physicallyCorrectLights:true" background="color: #050816" vr-mode-ui="enabled: true">
@@ -107,8 +108,8 @@
         <defs>
           <linearGradient id='g' x1='0' y1='0' x2='0' y2='1'>
             <stop offset='0%' stop-color='%23040a2a'/>
-            <stop offset='30%' stop-color='%23121c64'/>
-            <stop offset='65%' stop-color='%235a1c7e'/>
+            <stop offset='26%' stop-color='%23111a60'/>
+            <stop offset='60%' stop-color='%23592086'/>
             <stop offset='100%' stop-color='%23010612'/>
           </linearGradient>
         </defs>
@@ -119,60 +120,65 @@
   <a-sky src="#grad" rotation="0 -90 0"></a-sky>
   <a-entity starfield></a-entity>
 
-  <a-entity id="rig" position="0 1.6 12">
-    <a-camera wasd-controls="acceleration: 25" look-controls="pointerLockEnabled: true"></a-camera>
+  <a-entity id="rig" position="0 1.6 14" movement-controls="speed: 0.22; controls: gamepad, keyboard, touch">
+    <a-camera look-controls="pointerLockEnabled: true"></a-camera>
     <a-entity laser-controls="hand: left" raycaster="objects: .clickable"></a-entity>
     <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
   </a-entity>
 
-  <a-entity light="type: ambient; intensity: 0.95; color: #89a8ff"></a-entity>
-  <a-entity light="type: point; intensity: 1.8; color: #8fffff; distance: 40" position="0 4 0"></a-entity>
-  <a-entity light="type: point; intensity: 1.5; color: #ff7ef8; distance: 40" position="0 2 0"></a-entity>
-  <a-entity light="type: point; intensity: 1.2; color: #ffd27a; distance: 34" position="0 7 -6"></a-entity>
-  <a-entity light="type: point; intensity: 2.6; color: #ffd84d; distance: 22" position="0 3 -2"></a-entity>
+  <a-entity light="type: ambient; intensity: 0.98; color: #89a8ff"></a-entity>
+  <a-entity light="type: point; intensity: 1.8; color: #8fffff; distance: 46" position="0 4 0"></a-entity>
+  <a-entity light="type: point; intensity: 1.55; color: #ff7ef8; distance: 46" position="0 2 0"></a-entity>
+  <a-entity light="type: point; intensity: 1.25; color: #ffd27a; distance: 38" position="0 7 -6"></a-entity>
+  <a-entity light="type: point; intensity: 2.9; color: #ffd84d; distance: 25" position="0 3 -2"></a-entity>
 
-  <a-circle radius="28" rotation="-90 0 0" position="0 0 -2"
+  <a-circle radius="29.5" rotation="-90 0 0" position="0 0 -2"
             material="shader: flat; color: #081321; opacity: 0.96"></a-circle>
 
   <!-- central sculpture -->
   <a-entity position="0 3 -2">
-    <a-dodecahedron radius="1.25" wireframe="true" color="#36d8ff"
-                    material="wireframe:true; emissive:#36d8ff; emissiveIntensity:1.6"
-                    spin-y="speed:10" rotation="18 12 0"></a-dodecahedron>
+    <!-- thicker wireframe effect by pairing near-identical wireframes -->
+    <a-dodecahedron radius="1.22" material="wireframe:true; emissive:#36d8ff; emissiveIntensity:1.85; color:#36d8ff" spin-y="speed:10" rotation="18 12 0"></a-dodecahedron>
+    <a-dodecahedron radius="1.27" material="wireframe:true; emissive:#36d8ff; emissiveIntensity:1.85; color:#36d8ff" spin-y="speed:10" rotation="18 12 0"></a-dodecahedron>
 
-    <a-dodecahedron radius="2.05" wireframe="true" color="#52ff99"
-                    material="wireframe:true; emissive:#52ff99; emissiveIntensity:1.55"
-                    spin-y="speed:-7" rotation="31 18 12"></a-dodecahedron>
+    <a-dodecahedron radius="2.00" material="wireframe:true; emissive:#52ff99; emissiveIntensity:1.75; color:#52ff99" spin-y="speed:-7" rotation="31 18 12"></a-dodecahedron>
+    <a-dodecahedron radius="2.07" material="wireframe:true; emissive:#52ff99; emissiveIntensity:1.75; color:#52ff99" spin-y="speed:-7" rotation="31 18 12"></a-dodecahedron>
 
-    <a-dodecahedron radius="2.9" wireframe="true" color="#b57cff"
-                    material="wireframe:true; emissive:#b57cff; emissiveIntensity:1.55"
-                    spin-y="speed:4.5" rotation="12 33 24"></a-dodecahedron>
+    <a-dodecahedron radius="2.84" material="wireframe:true; emissive:#b57cff; emissiveIntensity:1.75; color:#b57cff" spin-y="speed:4.5" rotation="12 33 24"></a-dodecahedron>
+    <a-dodecahedron radius="2.92" material="wireframe:true; emissive:#b57cff; emissiveIntensity:1.75; color:#b57cff" spin-y="speed:4.5" rotation="12 33 24"></a-dodecahedron>
 
-    <a-sphere radius="0.52" color="#ffd94a"
-              material="emissive:#ffd94a; emissiveIntensity:2.0; transparent:true; opacity:0.98"
+    <!-- sunlike core -->
+    <a-sphere radius="0.58" color="#ffd94a"
+              material="emissive:#ffd94a; emissiveIntensity:2.15; transparent:true; opacity:0.99"
               pulse-scale="amp:0.18; speed:0.003"></a-sphere>
-
-    <a-sphere radius="0.78" color="#ffec85"
-              material="emissive:#ffec85; emissiveIntensity:1.6; transparent:true; opacity:0.18"
-              pulse-scale="amp:0.12; speed:0.002; phase:1.1"></a-sphere>
-
-    <a-torus radius="0.88" radius-tubular="0.03" rotation="85 0 0"
+    <a-sphere radius="0.95" color="#ffec85"
+              material="emissive:#ffec85; emissiveIntensity:1.7; transparent:true; opacity:0.16"
+              pulse-scale="amp:0.14; speed:0.002; phase:1.1"></a-sphere>
+    <a-torus radius="0.92" radius-tubular="0.03" rotation="85 0 0"
              color="#ffd24a"
-             material="emissive:#ffd24a; emissiveIntensity:1.2; transparent:true; opacity:0.32"
+             material="emissive:#ffd24a; emissiveIntensity:1.25; transparent:true; opacity:0.32"
              spin-y="speed:22"></a-torus>
-
-    <a-torus radius="0.66" radius-tubular="0.022" rotation="18 0 72"
+    <a-torus radius="0.68" radius-tubular="0.022" rotation="18 0 72"
              color="#fff0a0"
-             material="emissive:#fff0a0; emissiveIntensity:1.1; transparent:true; opacity:0.24"
+             material="emissive:#fff0a0; emissiveIntensity:1.15; transparent:true; opacity:0.24"
              spin-y="speed:-16"></a-torus>
-
-    <a-torus-knot radius="0.44" radius-tubular="0.03" p="2" q="3"
+    <a-torus-knot radius="0.46" radius-tubular="0.03" p="2" q="3"
                   color="#ffb300"
-                  material="emissive:#ffb300; emissiveIntensity:1.25; transparent:true; opacity:0.52"
+                  material="emissive:#ffb300; emissiveIntensity:1.30; transparent:true; opacity:0.56"
                   spin-y="speed:26"></a-torus-knot>
 
-    <a-text value="R₄  •  δ  •  γ  •  β  •  α  •  x₅  •  π  •  μ" align="center" color="#f5f2ff" width="16" position="0 -3.55 0" billboard-y></a-text>
-    <a-text value="Burkhard Heim XR Archive / Burkhard-Heim-XR-Archiv" align="center" color="#9de8ff" width="22" position="0 3.35 0" billboard-y></a-text>
+    <!-- rays -->
+    <a-cone height="1.15" radius-bottom="0.09" radius-top="0.0" color="#ffe166" material="emissive:#ffe166; emissiveIntensity:1.2; transparent:true; opacity:0.85" position="1.05 0 0" rotation="0 0 -90"></a-cone>
+    <a-cone height="1.15" radius-bottom="0.09" radius-top="0.0" color="#ffe166" material="emissive:#ffe166; emissiveIntensity:1.2; transparent:true; opacity:0.85" position="-1.05 0 0" rotation="0 0 90"></a-cone>
+    <a-cone height="1.15" radius-bottom="0.09" radius-top="0.0" color="#ffe166" material="emissive:#ffe166; emissiveIntensity:1.2; transparent:true; opacity:0.85" position="0 1.05 0" rotation="0 0 0"></a-cone>
+    <a-cone height="1.15" radius-bottom="0.09" radius-top="0.0" color="#ffe166" material="emissive:#ffe166; emissiveIntensity:1.2; transparent:true; opacity:0.85" position="0 -1.05 0" rotation="180 0 0"></a-cone>
+    <a-cone height="1.05" radius-bottom="0.08" radius-top="0.0" color="#ffd54d" material="emissive:#ffd54d; emissiveIntensity:1.15; transparent:true; opacity:0.82" position="0.74 0.74 0" rotation="0 0 -45"></a-cone>
+    <a-cone height="1.05" radius-bottom="0.08" radius-top="0.0" color="#ffd54d" material="emissive:#ffd54d; emissiveIntensity:1.15; transparent:true; opacity:0.82" position="-0.74 0.74 0" rotation="0 0 45"></a-cone>
+    <a-cone height="1.05" radius-bottom="0.08" radius-top="0.0" color="#ffd54d" material="emissive:#ffd54d; emissiveIntensity:1.15; transparent:true; opacity:0.82" position="0.74 -0.74 0" rotation="0 0 -135"></a-cone>
+    <a-cone height="1.05" radius-bottom="0.08" radius-top="0.0" color="#ffd54d" material="emissive:#ffd54d; emissiveIntensity:1.15; transparent:true; opacity:0.82" position="-0.74 -0.74 0" rotation="0 0 135"></a-cone>
+
+    <a-text value="R₄  •  δ  •  γ  •  β  •  α  •  x₅  •  π  •  μ" align="center" color="#f5f2ff" width="16" position="0 -3.78 0" billboard-y></a-text>
+    <a-text value="Burkhard Heim XR Archive / Burkhard-Heim-XR-Archiv" align="center" color="#9de8ff" width="22" position="0 3.65 0" billboard-y></a-text>
   </a-entity>
 
   <!-- floating Greek notation -->
@@ -183,65 +189,155 @@
   <a-text value="π" color="#ffdff6" width="8" position="-7 4 -2" floaty="amp:0.21; phase:1.7" billboard-y></a-text>
   <a-text value="μ" color="#c4c0ff" width="8" position="7 4 -2" floaty="amp:0.21; phase:2.6" billboard-y></a-text>
 
-  <!-- concept panels -->
-  <a-entity position="0 2 -14" class="clickable" toggle-expand billboard-y>
-    <a-plane width="6.2" height="3.55" color="#0e1535" material="opacity:0.88; transparent:true; emissive:#193c77; emissiveIntensity:0.25"></a-plane>
-    <a-text value="Geschichteter Geist / Layered Mind" color="#9ee6ff" width="5.5" align="center" position="0 1.25 0.03"></a-text>
-    <a-text value="Mentale Ereignisse überschreiten das quantifizierbare R₄.\nMental events exceed quantifiable R₄." color="#f7f3ff" width="5.35" align="left" position="-2.55 0.45 0.03"></a-text>
-    <a-text value="Imagination ist nicht bloße Fantasie,\nsondern ein qualitatives Ereignis.\nImagination is not mere fantasy,\nbut a qualitative event." color="#d8d3ff" width="5.35" align="left" position="-2.55 -0.55 0.03"></a-text>
+
+  <a-entity position="9.69 2.15 -11.69" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.8" height="4.25" src="#img1" material="shader:flat"></a-plane>
+    <a-plane width="5.96" height="4.41" color="#84dfff" material="opacity:0.14; transparent:true; emissive:#84dfff; emissiveIntensity:0.85" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 1 / Archive Image 1" color="#eef8ff" width="5.2" align="center" position="0 -2.48 0.03"></a-text>
   </a-entity>
 
-  <a-entity position="12 2 -2" rotation="0 -90 0" class="clickable" toggle-expand billboard-y>
-    <a-plane width="6.2" height="3.55" color="#13163a" material="opacity:0.88; transparent:true; emissive:#4b1667; emissiveIntensity:0.28"></a-plane>
-    <a-text value="Engramm-Codes / Engram Codes" color="#ffb8f1" width="5.5" align="center" position="0 1.25 0.03"></a-text>
-    <a-text value="γ erweitert die Engrammstruktur.\nγ extends the engram structure." color="#fff4ff" width="5.35" align="left" position="-2.55 0.48 0.03"></a-text>
-    <a-text value="β empfängt Transkription.\nβ receives transcription." color="#dce7ff" width="5.35" align="left" position="-2.55 -0.22 0.03"></a-text>
-    <a-text value="α kann hyloistische Spuren tragen.\nα may hold hyloistic traces." color="#ffe789" width="5.35" align="left" position="-2.55 -0.95 0.03"></a-text>
+  <a-entity position="9.69 2.15 7.69" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.8" height="4.25" src="#img2" material="shader:flat"></a-plane>
+    <a-plane width="5.96" height="4.41" color="#ffc3ef" material="opacity:0.14; transparent:true; emissive:#ffc3ef; emissiveIntensity:0.85" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 2 / Archive Image 2" color="#eef8ff" width="5.2" align="center" position="0 -2.48 0.03"></a-text>
   </a-entity>
 
-  <a-entity position="0 2 10" rotation="0 180 0" class="clickable" toggle-expand billboard-y>
-    <a-plane width="6.2" height="3.6" color="#1d1430" material="opacity:0.88; transparent:true; emissive:#5537b0; emissiveIntensity:0.26"></a-plane>
-    <a-text value="Engrammschema / Engram Schema" color="#cbb8ff" width="5.5" align="center" position="0 1.25 0.03"></a-text>
-    <a-text value="Ein Leben vollendet einen monodromen Zweig.\nA life completes a monodromic branch." color="#f8f2ff" width="5.35" align="left" position="-2.55 0.44 0.03"></a-text>
-    <a-text value="Sein Muster kann nach der Ontogenese fortbestehen.\nIts pattern may persist after ontogenesis." color="#d9d7ff" width="5.35" align="left" position="-2.55 -0.34 0.03"></a-text>
-    <a-text value="x₅ deutet auf höhere organisationale Retention.\nx₅ suggests higher organizational retention." color="#baf3ff" width="5.35" align="left" position="-2.55 -1.08 0.03"></a-text>
+  <a-entity position="-9.69 2.15 7.69" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.8" height="4.25" src="#img3" material="shader:flat"></a-plane>
+    <a-plane width="5.96" height="4.41" color="#ffe88a" material="opacity:0.14; transparent:true; emissive:#ffe88a; emissiveIntensity:0.85" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 3 / Archive Image 3" color="#eef8ff" width="5.2" align="center" position="0 -2.48 0.03"></a-text>
   </a-entity>
 
-  <a-entity position="-12 2 -2" rotation="0 90 0" class="clickable" toggle-expand billboard-y>
-    <a-plane width="6.2" height="3.6" color="#16202f" material="opacity:0.88; transparent:true; emissive:#1e6b65; emissiveIntensity:0.26"></a-plane>
-    <a-text value="Suggestion ≈ Brücke / Suggestion ≈ Bridge" color="#a2ffd5" width="5.35" align="center" position="0 1.25 0.03"></a-text>
-    <a-text value="Heim weist ein bloßes Hypnosemodell auf α-Ebene zurück.\nHeim rejects a merely α-level hypnosis model." color="#f0fff8" width="5.35" align="left" position="-2.55 0.42 0.03"></a-text>
-    <a-text value="Suggestion ähnelt eher einer telepathischen Syntropodenbrücke.\nSuggestion more closely resembles a telepathic syntropode bridge." color="#e2fff1" width="5.35" align="left" position="-2.55 -0.52 0.03"></a-text>
+  <a-entity position="-9.69 2.15 -11.69" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.8" height="4.25" src="#img4" material="shader:flat"></a-plane>
+    <a-plane width="5.96" height="4.41" color="#b8ffc2" material="opacity:0.14; transparent:true; emissive:#b8ffc2; emissiveIntensity:0.85" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 4 / Archive Image 4" color="#eef8ff" width="5.2" align="center" position="0 -2.48 0.03"></a-text>
   </a-entity>
 
-  <!-- photo panels, four images around the circle -->
-  <a-entity position="9 2 -10" rotation="0 -42 0" class="clickable" toggle-expand billboard-y>
-    <a-plane width="5.2" height="5.2" src="#img1" material="shader:flat"></a-plane>
-    <a-plane width="5.34" height="5.34" color="#84dfff" material="opacity:0.12; transparent:true; emissive:#84dfff; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
-    <a-text value="Archivbild 1 / Archive Image 1" color="#dff9ff" width="5" align="center" position="0 -2.95 0.03"></a-text>
+
+  <a-entity position="0.0 2.27 -21.0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#193c77; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="Geschichteter Geist / Layered Mind" color="#9ee6ff" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Mentale Ereignisse überschreiten das quantifizierbare R₄." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="Mental events exceed quantifiable R₄." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Imagination ist nicht bloße Fantasie, sondern ein qualitatives Ereignis." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="Imagination is not mere fantasy, but a qualitative event." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
   </a-entity>
 
-  <a-entity position="13 2 5" rotation="0 -112 0" class="clickable" toggle-expand billboard-y>
-    <a-plane width="5.5" height="3.6" src="#img2" material="shader:flat"></a-plane>
-    <a-plane width="5.64" height="3.74" color="#ffc3ef" material="opacity:0.12; transparent:true; emissive:#ffc3ef; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
-    <a-text value="Archivbild 2 / Archive Image 2" color="#fff0fb" width="5" align="center" position="0 -2.15 0.03"></a-text>
+  <a-entity position="9.5 2.57 -18.45" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#205a39; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="δ-Verarbeitung / δ Processing" color="#b8ffbf" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Mentale Erlebnisverarbeitungen geschehen in δ." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="Mental experience-processing unfolds in δ." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="δ ist ein Bereich der Verarbeitung, nicht bloß ein lokaler Gehirnzustand." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="δ is a domain of processing, not merely a local brain-state." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
   </a-entity>
 
-  <a-entity position="-9 2 -10" rotation="0 42 0" class="clickable" toggle-expand billboard-y>
-    <a-plane width="5.2" height="5.2" src="#img3" material="shader:flat"></a-plane>
-    <a-plane width="5.34" height="5.34" color="#ffe88a" material="opacity:0.12; transparent:true; emissive:#ffe88a; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
-    <a-text value="Archivbild 3 / Archive Image 3" color="#fff9d9" width="5" align="center" position="0 -2.95 0.03"></a-text>
+  <a-entity position="16.45 2.27 -11.5" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#5a1b63; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="γ-Code / γ Code" color="#ffb8f1" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Das Engrammgefüge wird im γ-Code erweitert." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="The engram-structure is extended in γ-code." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Höhere mentale Inhalte können dort strukturell eingeschrieben werden." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="Higher mental contents can be structurally inscribed there." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
   </a-entity>
 
-  <a-entity position="-13 2 5" rotation="0 112 0" class="clickable" toggle-expand billboard-y>
-    <a-plane width="5.5" height="3.6" src="#img4" material="shader:flat"></a-plane>
-    <a-plane width="5.64" height="3.74" color="#b8ffc2" material="opacity:0.12; transparent:true; emissive:#b8ffc2; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
-    <a-text value="Archivbild 4 / Archive Image 4" color="#f0fff2" width="5" align="center" position="0 -2.15 0.03"></a-text>
+  <a-entity position="19.0 2.57 -2.0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#3a4b9f; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="β-Engramme / β Engrams" color="#d7ddff" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Wegen des Gleichzeitigkeitkorrelats der Rheomorphismen erfolgt eine Transkription in β-Engramme." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="Because of the simultaneity-correlate of rheomorphisms, transcription can descend into β-engrams." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="β vermittelt zwischen höherem Muster und konkreterer Retention." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="β mediates between higher pattern and more concrete retention." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
   </a-entity>
 
-  <!-- guide text -->
-  <a-text value="Gehe durch das Archiv: Bilder und Begriffe sind rundum verteilt.\nWalk through the archive: images and concepts are distributed all around you."
-          position="0 0.08 -2" rotation="-90 0 0" align="center" width="28" color="#8ecbff"></a-text>
+  <a-entity position="16.45 2.27 7.5" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#7e5a18; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="Hyloistischer α-Code / Hyloistic α Code" color="#ffe789" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Eventuell kann eine Transkription sogar in einen hyloistischen α-Code erfolgen." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="In some cases transcription may even reach a hyloistic α-code." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="α markiert die Nähe zu körperlicher oder materieller Einschreibung." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="α marks proximity to bodily or material inscription." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="9.5 2.57 14.45" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#8f3653; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="Mentalsuggestion / Mental Suggestion" color="#ffc7d6" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Mentalsuggestion darf nach Heim nicht einfach wie Hypnose von α her verstanden werden." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="For Heim, mental suggestion should not be understood simply as hypnosis from the α-side." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Sie ist ein bewusst verursachter Kopplungsvorgang." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="It is a consciously induced process of coupling." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="0.0 2.27 17.0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#5e4cb0; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="SSK-Zustand / SSK State" color="#c9c0ff" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Ein bewusst verursachter SSK-Zustand simuliert den die Externsyntropoden bedingenden SSK-Defekt." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="A consciously induced SSK-state simulates the SSK-defect conditioning extern-syntropodes." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Damit wird eine gezielte Anpassung an die δ-Syntropoden des Empfängers möglich." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="This allows targeted adaptation to the recipient’s δ-syntropodes." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-9.5 2.57 14.45" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#1c6d6a; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="Syntropodenbrücke / Syntropode Bridge" color="#9afbe6" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Verwandtschaft mit der aktiven telepathischen Syntropodenbrücke scheint wahrscheinlicher." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="A kinship with the active telepathic syntropode bridge appears more probable." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Suggestion wird so als strukturierte Brücke statt als bloßer Reiz gedacht." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="Suggestion is thus conceived as a structured bridge rather than a mere stimulus." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-16.45 2.27 7.5" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#6140aa; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="Engrammschema / Engram Schema" color="#d4c1ff" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Wird das Ende der individuellen Ontogenese erreicht, ist das Engrammschema des erlebten monodromen Zweiges vollständig." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="When individual ontogenesis reaches its end, the engram-schema of the lived monodromic branch is complete." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Ein Leben hinterlässt ein geordnetes Muster." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="A life leaves behind an ordered pattern." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-19.0 2.57 -2.0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#7b3f89; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="Telezentrische Tektonik / Telecentric Tectonics" color="#f9d0ff" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Die R₄-Manifestation telezentrischer Tektonik ist zweckgerichtete Verkörperung." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="The R₄-manifestation of telecentric tectonics is purposive embodiment." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Leben erscheint als gerichtete Formbildung, nicht nur als Mechanik." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="Life appears as directed form-building, not only mechanics." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-16.45 2.27 -11.5" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#17678f; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="x₅ und Fortbestand / x₅ and Persistence" color="#baf3ff" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Postmortale Zustände können als in x₅ nur noch statische Ilkorstrukturen erscheinen." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="Postmortal states may appear in x₅ as merely static ilkor-structures." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Das Muster kann bleiben, auch wenn die Aktivitätsdynamik endet." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="The pattern may remain even when activity-dynamics end." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-9.5 2.57 -18.45" class="clickable" toggle-expand billboard-y>
+    <a-plane width="7.1" height="4.45" color="#101833" material="opacity:0.90; transparent:true; emissive:#8b4d22; emissiveIntensity:0.30"></a-plane>
+    <a-plane width="6.9" height="4.25" color="#172149" material="opacity:0.16; transparent:true" position="0 0 0.01"></a-plane>
+    <a-text value="Overton-Fenster / Overton Window" color="#ffd7bb" width="6.15" align="center" position="0 1.63 0.03"></a-text>
+    <a-text value="Heim erweitert das Denkbare: Körper, Person, Bewusstsein und Agency werden entkoppelt." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.88 0.03"></a-text>
+    <a-text value="Heim widens the thinkable: body, person, consciousness, and agency are decoupled." color="#f7f3ff" width="6.05" align="left" position="-3.12 0.44 0.03"></a-text>
+    <a-text value="Gerade dadurch werden seine Kategorien für ungewöhnliche Intelligenz relevant." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.35 0.03"></a-text>
+    <a-text value="That is precisely why his categories become relevant for unusual intelligence." color="#dde3ff" width="6.05" align="left" position="-3.12 -0.79 0.03"></a-text>
+  </a-entity>
+
+  <a-text value="Umkreise das Zentrum: 4 Archivbilder und 12 große Tafeln sind über 360° verteilt.
+Circle the center: 4 archive images and 12 large panels are distributed across the full 360° field."
+          position="0 0.08 -2" rotation="-90 0 0" align="center" width="30" color="#8ecbff"></a-text>
 </a-scene>
 </body>
 </html>
