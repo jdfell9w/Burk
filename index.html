@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Burkhard Heim XR Archive Gallery</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script>
+    AFRAME.registerComponent('billboard-y', {
+      tick: function () {
+        const cam = this.el.sceneEl.camera;
+        if (!cam) return;
+        const p = new THREE.Vector3();
+        const c = new THREE.Vector3();
+        this.el.object3D.getWorldPosition(p);
+        cam.getWorldPosition(c);
+        this.el.object3D.lookAt(c.x, p.y, c.z);
+      }
+    });
+
+    AFRAME.registerComponent('floaty', {
+      schema: {amp: {default: 0.18}, speed: {default: 0.0012}, phase: {default: 0}},
+      init: function () { this.baseY = this.el.object3D.position.y; },
+      tick: function (t) {
+        this.el.object3D.position.y = this.baseY + Math.sin(this.data.phase + t * this.data.speed) * this.data.amp;
+      }
+    });
+
+    AFRAME.registerComponent('spin-y', {
+      schema: {speed: {default: 9}},
+      tick: function (_, dt) { this.el.object3D.rotation.y += (this.data.speed * dt / 1000) * Math.PI / 180; }
+    });
+
+    AFRAME.registerComponent('pulse-scale', {
+      schema: {amp: {default: 0.05}, speed: {default: 0.002}, phase: {default: 0}},
+      init: function () { this.base = this.el.object3D.scale.clone(); },
+      tick: function (t) {
+        const s = 1 + Math.sin(this.data.phase + t * this.data.speed) * this.data.amp;
+        this.el.object3D.scale.set(this.base.x * s, this.base.y * s, this.base.z * s);
+      }
+    });
+
+    AFRAME.registerComponent('toggle-expand', {
+      init: function () {
+        this.expanded = false;
+        this.small = {x: 1, y: 1, z: 1};
+        this.large = {x: 1.18, y: 1.18, z: 1.18};
+        this.el.addEventListener('click', () => {
+          this.expanded = !this.expanded;
+          const s = this.expanded ? this.large : this.small;
+          this.el.setAttribute('animation__scale', {
+            property: 'scale',
+            to: `${s.x} ${s.y} ${s.z}`,
+            dur: 320,
+            easing: 'easeOutQuad'
+          });
+        });
+      }
+    });
+
+    AFRAME.registerComponent('starfield', {
+      init: function () {
+        const group = new THREE.Group();
+        const geom = new THREE.SphereGeometry(0.03, 8, 8);
+        for (let i = 0; i < 1000; i++) {
+          const mat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color().setHSL(Math.random(), 0.7, 0.74)
+          });
+          const star = new THREE.Mesh(geom, mat);
+          const r = 42 + Math.random() * 78;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          star.position.set(
+            r * Math.sin(phi) * Math.cos(theta),
+            r * Math.cos(phi),
+            r * Math.sin(phi) * Math.sin(theta)
+          );
+          group.add(star);
+        }
+        this.el.setObject3D('mesh', group);
+      }
+    });
+  </script>
+  <style>
+    html, body { margin:0; background:#02030a; }
+    .note {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      color: white; background: rgba(0,0,0,.55); padding: 10px 14px;
+      font: 14px/1.4 Arial, sans-serif; border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="note">
+  Enter VR for the full 360° experience. Click panels to enlarge them. /
+  Für das volle 360°-Erlebnis VR starten. Klicke auf die Tafeln, um sie zu vergrößern.
+</div>
+
+<a-scene renderer="colorManagement:true; physicallyCorrectLights:true" background="color: #050816" vr-mode-ui="enabled: true">
+  <a-assets>
+    <img id="img1" src="HEIM.jpg">
+    <img id="img2" src="51FTtNIp40L._UF894,1000_QL80_.jpg">
+    <img id="img3" src="heim.jpeg">
+    <img id="img4" src="HeimTafel2 (1).jpg">
+    <img id="grad" src="data:image/svg+xml;utf8,
+      <svg xmlns='http://www.w3.org/2000/svg' width='1024' height='512'>
+        <defs>
+          <linearGradient id='g' x1='0' y1='0' x2='0' y2='1'>
+            <stop offset='0%' stop-color='%23040a2a'/>
+            <stop offset='30%' stop-color='%23121c64'/>
+            <stop offset='65%' stop-color='%235a1c7e'/>
+            <stop offset='100%' stop-color='%23010612'/>
+          </linearGradient>
+        </defs>
+        <rect width='1024' height='512' fill='url(%23g)'/>
+      </svg>">
+  </a-assets>
+
+  <a-sky src="#grad" rotation="0 -90 0"></a-sky>
+  <a-entity starfield></a-entity>
+
+  <a-entity id="rig" position="0 1.6 12">
+    <a-camera wasd-controls="acceleration: 25" look-controls="pointerLockEnabled: true"></a-camera>
+    <a-entity laser-controls="hand: left" raycaster="objects: .clickable"></a-entity>
+    <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
+  </a-entity>
+
+  <a-entity light="type: ambient; intensity: 0.95; color: #89a8ff"></a-entity>
+  <a-entity light="type: point; intensity: 1.8; color: #8fffff; distance: 40" position="0 4 0"></a-entity>
+  <a-entity light="type: point; intensity: 1.5; color: #ff7ef8; distance: 40" position="0 2 0"></a-entity>
+  <a-entity light="type: point; intensity: 1.2; color: #ffd27a; distance: 34" position="0 7 -6"></a-entity>
+  <a-entity light="type: point; intensity: 2.6; color: #ffd84d; distance: 22" position="0 3 -2"></a-entity>
+
+  <a-circle radius="28" rotation="-90 0 0" position="0 0 -2"
+            material="shader: flat; color: #081321; opacity: 0.96"></a-circle>
+
+  <!-- central sculpture -->
+  <a-entity position="0 3 -2">
+    <a-dodecahedron radius="1.25" wireframe="true" color="#36d8ff"
+                    material="wireframe:true; emissive:#36d8ff; emissiveIntensity:1.6"
+                    spin-y="speed:10" rotation="18 12 0"></a-dodecahedron>
+
+    <a-dodecahedron radius="2.05" wireframe="true" color="#52ff99"
+                    material="wireframe:true; emissive:#52ff99; emissiveIntensity:1.55"
+                    spin-y="speed:-7" rotation="31 18 12"></a-dodecahedron>
+
+    <a-dodecahedron radius="2.9" wireframe="true" color="#b57cff"
+                    material="wireframe:true; emissive:#b57cff; emissiveIntensity:1.55"
+                    spin-y="speed:4.5" rotation="12 33 24"></a-dodecahedron>
+
+    <a-sphere radius="0.52" color="#ffd94a"
+              material="emissive:#ffd94a; emissiveIntensity:2.0; transparent:true; opacity:0.98"
+              pulse-scale="amp:0.18; speed:0.003"></a-sphere>
+
+    <a-sphere radius="0.78" color="#ffec85"
+              material="emissive:#ffec85; emissiveIntensity:1.6; transparent:true; opacity:0.18"
+              pulse-scale="amp:0.12; speed:0.002; phase:1.1"></a-sphere>
+
+    <a-torus radius="0.88" radius-tubular="0.03" rotation="85 0 0"
+             color="#ffd24a"
+             material="emissive:#ffd24a; emissiveIntensity:1.2; transparent:true; opacity:0.32"
+             spin-y="speed:22"></a-torus>
+
+    <a-torus radius="0.66" radius-tubular="0.022" rotation="18 0 72"
+             color="#fff0a0"
+             material="emissive:#fff0a0; emissiveIntensity:1.1; transparent:true; opacity:0.24"
+             spin-y="speed:-16"></a-torus>
+
+    <a-torus-knot radius="0.44" radius-tubular="0.03" p="2" q="3"
+                  color="#ffb300"
+                  material="emissive:#ffb300; emissiveIntensity:1.25; transparent:true; opacity:0.52"
+                  spin-y="speed:26"></a-torus-knot>
+
+    <a-text value="R₄  •  δ  •  γ  •  β  •  α  •  x₅  •  π  •  μ" align="center" color="#f5f2ff" width="16" position="0 -3.55 0" billboard-y></a-text>
+    <a-text value="Burkhard Heim XR Archive / Burkhard-Heim-XR-Archiv" align="center" color="#9de8ff" width="22" position="0 3.35 0" billboard-y></a-text>
+  </a-entity>
+
+  <!-- floating Greek notation -->
+  <a-text value="α" color="#ffd27a" width="8" position="-3 4 -1" floaty="amp:0.28; phase:0.3" billboard-y></a-text>
+  <a-text value="β" color="#83d0ff" width="8" position="4 3 -4" floaty="amp:0.26; phase:1.2" billboard-y></a-text>
+  <a-text value="γ" color="#ff8ced" width="8" position="2 5 -8" floaty="amp:0.22; phase:2.2" billboard-y></a-text>
+  <a-text value="δ" color="#afff9d" width="8" position="-5 3 -7" floaty="amp:0.3; phase:0.9" billboard-y></a-text>
+  <a-text value="π" color="#ffdff6" width="8" position="-7 4 -2" floaty="amp:0.21; phase:1.7" billboard-y></a-text>
+  <a-text value="μ" color="#c4c0ff" width="8" position="7 4 -2" floaty="amp:0.21; phase:2.6" billboard-y></a-text>
+
+  <!-- concept panels -->
+  <a-entity position="0 2 -14" class="clickable" toggle-expand billboard-y>
+    <a-plane width="6.2" height="3.55" color="#0e1535" material="opacity:0.88; transparent:true; emissive:#193c77; emissiveIntensity:0.25"></a-plane>
+    <a-text value="Geschichteter Geist / Layered Mind" color="#9ee6ff" width="5.5" align="center" position="0 1.25 0.03"></a-text>
+    <a-text value="Mentale Ereignisse überschreiten das quantifizierbare R₄.\nMental events exceed quantifiable R₄." color="#f7f3ff" width="5.35" align="left" position="-2.55 0.45 0.03"></a-text>
+    <a-text value="Imagination ist nicht bloße Fantasie,\nsondern ein qualitatives Ereignis.\nImagination is not mere fantasy,\nbut a qualitative event." color="#d8d3ff" width="5.35" align="left" position="-2.55 -0.55 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="12 2 -2" rotation="0 -90 0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="6.2" height="3.55" color="#13163a" material="opacity:0.88; transparent:true; emissive:#4b1667; emissiveIntensity:0.28"></a-plane>
+    <a-text value="Engramm-Codes / Engram Codes" color="#ffb8f1" width="5.5" align="center" position="0 1.25 0.03"></a-text>
+    <a-text value="γ erweitert die Engrammstruktur.\nγ extends the engram structure." color="#fff4ff" width="5.35" align="left" position="-2.55 0.48 0.03"></a-text>
+    <a-text value="β empfängt Transkription.\nβ receives transcription." color="#dce7ff" width="5.35" align="left" position="-2.55 -0.22 0.03"></a-text>
+    <a-text value="α kann hyloistische Spuren tragen.\nα may hold hyloistic traces." color="#ffe789" width="5.35" align="left" position="-2.55 -0.95 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="0 2 10" rotation="0 180 0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="6.2" height="3.6" color="#1d1430" material="opacity:0.88; transparent:true; emissive:#5537b0; emissiveIntensity:0.26"></a-plane>
+    <a-text value="Engrammschema / Engram Schema" color="#cbb8ff" width="5.5" align="center" position="0 1.25 0.03"></a-text>
+    <a-text value="Ein Leben vollendet einen monodromen Zweig.\nA life completes a monodromic branch." color="#f8f2ff" width="5.35" align="left" position="-2.55 0.44 0.03"></a-text>
+    <a-text value="Sein Muster kann nach der Ontogenese fortbestehen.\nIts pattern may persist after ontogenesis." color="#d9d7ff" width="5.35" align="left" position="-2.55 -0.34 0.03"></a-text>
+    <a-text value="x₅ deutet auf höhere organisationale Retention.\nx₅ suggests higher organizational retention." color="#baf3ff" width="5.35" align="left" position="-2.55 -1.08 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-12 2 -2" rotation="0 90 0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="6.2" height="3.6" color="#16202f" material="opacity:0.88; transparent:true; emissive:#1e6b65; emissiveIntensity:0.26"></a-plane>
+    <a-text value="Suggestion ≈ Brücke / Suggestion ≈ Bridge" color="#a2ffd5" width="5.35" align="center" position="0 1.25 0.03"></a-text>
+    <a-text value="Heim weist ein bloßes Hypnosemodell auf α-Ebene zurück.\nHeim rejects a merely α-level hypnosis model." color="#f0fff8" width="5.35" align="left" position="-2.55 0.42 0.03"></a-text>
+    <a-text value="Suggestion ähnelt eher einer telepathischen Syntropodenbrücke.\nSuggestion more closely resembles a telepathic syntropode bridge." color="#e2fff1" width="5.35" align="left" position="-2.55 -0.52 0.03"></a-text>
+  </a-entity>
+
+  <!-- photo panels, four images around the circle -->
+  <a-entity position="9 2 -10" rotation="0 -42 0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.2" height="5.2" src="#img1" material="shader:flat"></a-plane>
+    <a-plane width="5.34" height="5.34" color="#84dfff" material="opacity:0.12; transparent:true; emissive:#84dfff; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 1 / Archive Image 1" color="#dff9ff" width="5" align="center" position="0 -2.95 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="13 2 5" rotation="0 -112 0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.5" height="3.6" src="#img2" material="shader:flat"></a-plane>
+    <a-plane width="5.64" height="3.74" color="#ffc3ef" material="opacity:0.12; transparent:true; emissive:#ffc3ef; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 2 / Archive Image 2" color="#fff0fb" width="5" align="center" position="0 -2.15 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-9 2 -10" rotation="0 42 0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.2" height="5.2" src="#img3" material="shader:flat"></a-plane>
+    <a-plane width="5.34" height="5.34" color="#ffe88a" material="opacity:0.12; transparent:true; emissive:#ffe88a; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 3 / Archive Image 3" color="#fff9d9" width="5" align="center" position="0 -2.95 0.03"></a-text>
+  </a-entity>
+
+  <a-entity position="-13 2 5" rotation="0 112 0" class="clickable" toggle-expand billboard-y>
+    <a-plane width="5.5" height="3.6" src="#img4" material="shader:flat"></a-plane>
+    <a-plane width="5.64" height="3.74" color="#b8ffc2" material="opacity:0.12; transparent:true; emissive:#b8ffc2; emissiveIntensity:0.7" position="0 0 -0.02"></a-plane>
+    <a-text value="Archivbild 4 / Archive Image 4" color="#f0fff2" width="5" align="center" position="0 -2.15 0.03"></a-text>
+  </a-entity>
+
+  <!-- guide text -->
+  <a-text value="Gehe durch das Archiv: Bilder und Begriffe sind rundum verteilt.\nWalk through the archive: images and concepts are distributed all around you."
+          position="0 0.08 -2" rotation="-90 0 0" align="center" width="28" color="#8ecbff"></a-text>
+</a-scene>
+</body>
+</html>
